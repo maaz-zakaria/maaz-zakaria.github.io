@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maaz Zakaria Portfolio</title>
+<meta name="claude:search" content="A one-page developer portfolio for a software development lead, opening with an animated system map of a matchmaking platform's apps, services, data stores and AI agents. Below it are before-and-after impact figures, case studies of growth, safety, AI and architecture work, experience, skills and contact. Styled like a modern engineering résumé site in ice blue, deep ink and hot pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lead engineer's portfolio, confident and exact
+   IDEA the platform's own system map, the way an engineer draws it on a whiteboard, with live traffic
+   PICTURE apps → API → services → data, AI agents beneath, packets moving along routes
+   COLOUR ice ground, deep ink, one hot pink for AI and results; ink bands for impact and contact
+   TYPE Space Grotesk for names and figures, Inter for text
+   LAYOUT name left, figures right, map full width beneath; phone stacks name, map, figures */
+:root{color-scheme:light dark;--bg:light-dark(#f6fbfd,#041b24);--ice:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--mut:light-dark(#3b5965,#9dbecb);--card:light-dark(#ffffff,#0b2f3d);--line:light-dark(#b7d5df,#1f4b5c);--pink:light-dark(#d4105c,#ff5c98);--hot:#ff2e7e;--deep:light-dark(#06222e,#0a2c3a);--on:#e3f3f8;--onm:#9dbecb}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--ice) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;color:var(--mut);padding:8px 2px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+.hero{background:var(--ice);padding-top:clamp(28px,4vw,56px)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 48px;align-items:end}
+.hero h1{font-size:clamp(44px,6.4vw,76px)}
+.role{font-family:"Space Grotesk",sans-serif;font-size:clamp(19px,2vw,23px);font-weight:500;margin:14px 0 10px}
+.role span{color:var(--pink)}
+.lede{max-width:60ch;color:var(--mut);margin:0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 20px;margin:0}
+.figs div{border-top:2px solid var(--ink);padding-top:8px}
+.figs dt{font-size:13px;color:var(--mut);order:2}
+.figs dd{margin:0;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(26px,2.8vw,34px);white-space:nowrap}
+.figs div{display:flex;flex-direction:column-reverse}
+.fig{position:relative;height:470px;margin-top:clamp(24px,3vw,40px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.maptag{font-size:13px;color:var(--mut);margin:10px 0 0}
+svg text{font:500 13px Inter,sans-serif;fill:var(--ink)}
+svg .ct{font:600 13px Inter,sans-serif;fill:var(--mut)}
+svg .sub{font-size:12px;fill:var(--pink);font-weight:600}
+.nd rect{fill:var(--card);stroke:var(--line);stroke-width:1.2}
+.nd.ai rect{stroke:var(--hot);stroke-width:1.8}
+.nd.api rect{fill:var(--ink)}
+.nd.api text{fill:var(--bg)}
+.nd.api .sub{fill:var(--hot)}
+.ed{fill:none;stroke:var(--line);stroke-width:1.4}
+.ed.ai{stroke:var(--hot);stroke-opacity:.55}
+.pk{fill:var(--hot)}
+.lane{fill:var(--deep)}
+.lane+text,.lt{fill:var(--on)!important;font-weight:600!important}
+.chip rect{fill:none;stroke:var(--hot);stroke-width:1.4}
+.chip text{fill:var(--on)}
+.dark{background:var(--deep);color:var(--on)}
+.dark .mut{color:var(--onm)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+h2{font-size:clamp(32px,4vw,46px)}
+.head p{margin:0;max-width:52ch}
+.ba{display:grid;gap:4px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:8px 28px;align-items:center;padding:14px 0;border-bottom:1px solid #1f4b5c}
+.row:last-child{border-bottom:0}
+.lab{font-weight:500}
+.bars{display:grid;gap:5px}
+.bar{height:10px;border-radius:5px;min-width:3px}
+.bar.b{background:#3c6576}
+.bar.a{background:var(--hot)}
+.vals{font-family:"Space Grotesk",sans-serif;white-space:nowrap;text-align:right}
+.vals s{color:var(--onm);text-decoration:none;font-size:17px}
+.vals i{font-style:normal;color:var(--onm);margin:0 8px}
+.vals b{font-size:28px;color:#fff}
+.key{display:flex;gap:20px;font-size:13px;margin-top:18px;flex-wrap:wrap}
+.key span::before{content:"";display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:8px;background:#3c6576}
+.key span+span::before{background:var(--hot)}
+.grp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px;padding:32px 0;border-top:2px solid var(--ink)}
+.grp h3{font-size:24px}
+.grp .n{color:var(--mut);font-size:14px;margin-top:8px}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}
+.it h4{margin:0 0 4px;font-size:18px;font-weight:600}
+.it p{margin:0;color:var(--mut);font-size:15.5px}
+.out{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}
+.out div{display:flex;flex-direction:column}
+.out .num{font-size:26px;color:var(--pink);white-space:nowrap}
+.out span{font-size:13px;color:var(--mut)}
+.exp{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px 40px}
+.exp h3{font-size:26px}
+.when{color:var(--mut);margin-top:8px;font-size:15px}
+.exp ul{margin:0;padding-left:20px;display:grid;gap:10px;font-size:17px}
+.exp li::marker{color:var(--pink)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:26px 36px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.contact h2{font-size:clamp(36px,5vw,58px)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--on);text-decoration:none;font-weight:600}
+.links a:first-child{background:var(--hot);border-color:var(--hot);color:#fff}
+.links a:focus-visible,nav a:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.note{font-size:13px;margin-top:14px}
+footer{padding:20px max(5vw,16px);font-size:13px;color:var(--onm);background:var(--deep);border-top:1px solid #1f4b5c}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.grp,.exp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{gap:0 14px}nav b{width:100%}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.items{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.bars{grid-column:1/-1;grid-row:2}.vals b{font-size:23px}.contact{grid-template-columns:minmax(0,1fr)}.top{display:flex;flex-direction:column;align-items:stretch}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Maaz Zakaria</b><a href="#impact">Impact</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Maaz Zakaria</h1>
+        <p class="role">Software Development Lead <span>at NikahForever</span></p>
+        <p class="lede">I lead a 15-person team building a matchmaking platform used by millions: recommendations, pricing, payments, fraud detection and the AI agents that now write, review and fix much of our code.</p>
+      </div>
+      <dl class="figs">
+        <div><dt>active users</dt><dd>4M+</dd></div>
+        <div><dt>daily active users</dt><dd>100K+</dd></div>
+        <div><dt>API calls a day</dt><dd>30M+</dd></div>
+        <div><dt>subscriptions a month</dt><dd>₹1 Cr</dd></div>
+        <div><dt>releases a week</dt><dd>10–12</dd></div>
+        <div><dt>engineers led</dt><dd>15</dd></div>
+      </dl>
+    </div>
+    <div class="fig" id="mapbox"><svg id="map" role="img" aria-label="System map: Android, iOS and web apps call a Node.js and FastAPI layer handling 30 million calls a day, which serves recommendations, dynamic pricing, payments, hybrid chat, a fraud screen and a voice AI agent, backed by MySQL, an S3 archive, pgvector and Firebase. AI engineering agents for PRD to PR, Jira root cause and PR review sit beneath."></svg></div>
+    <p class="maptag">The platform I work on, simplified. Pink marks the AI systems.</p>
+  </div>
+</header>
+
+<section class="band dark" id="impact">
+  <div class="wrap">
+    <div class="head"><h2>What changed</h2><p class="mut">Before and after on the measures the business watches. Each pair of bars is scaled to its own row.</p></div>
+    <div class="ba" id="ba"></div>
+    <div class="key mut"><span>Before</span><span>After</span></div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Selected work</h2><p style="color:var(--mut)">Built hands-on or led end to end, from spec to production.</p></div>
+    <div id="groups"></div>
+  </div>
+</section>
+
+<section class="band hero" id="experience">
+  <div class="wrap exp">
+    <div><h3>Software Development Lead</h3><p class="when">NikahForever · 2022 to present</p></div>
+    <ul>
+      <li>Lead 15 engineers across backend and frontend, owning technical direction, architecture, planning and production delivery.</li>
+      <li>Rolled out AI coding agents across the team, taking releases from 3–4 a week to 10–12.</li>
+      <li>Run engineering for a platform that grew from 500K to 4M+ active users, with 100K+ daily active users and 30M+ API calls a day.</li>
+      <li>Engineering point of contact for product, marketing, sales and operations: business needs become scoped specs and production systems.</li>
+      <li>Track feature and funnel data after every release to decide what to iterate on, scale or drop.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <div class="head"><h2>Skills</h2></div>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="band dark" id="contact">
+  <div class="wrap contact">
+    <div>
+      <h2>Let's build something.</h2>
+    </div>
+    <div>
+      <div class="links"><a href="https://www.linkedin.com/in/mohammad-maaz-zakaria/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/maaz-zakaria" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+  </div>
+</section>
+<footer>© 2026 Maaz Zakaria</footer>
+
+<script>
+{
+const BA=[
+['Active users','500K','4M+',0.5,4],
+['Visitor-to-paid conversion','4%','17%',4,17],
+['Releases a week','3–4','10–12',3.5,11],
+['Time to build a feature','6–7 h','1–2 h',6.5,1.5],
+['Time to fix a bug','2–3 days','1–2 h',60,1.5],
+['Server CPU cores','16','4',16,4],
+['Photo verification cost','$1–2','$0.0005',1.5,0.0005]
+];
+document.getElementById('ba').innerHTML=BA.map(([l,b,a,vb,va])=>{const m=Math.max(vb,va);return `<div class="row"><div class="lab">${l}</div><div class="bars"><div class="bar b" style="width:${vb/m*100}%"></div><div class="bar a" style="width:${va/m*100}%"></div></div><div class="vals"><s>${b}</s><i>→</i><b>${a}</b></div></div>`}).join('');
+
+const G=[
+{g:'Growth and revenue',n:'Matching, pricing and conversion',it:[
+ {t:'Recommendations',d:'Content-based and collaborative filtering in TensorFlow, with scores adjusted to spread attention beyond already popular profiles.',f:[['+80%','profile views'],['+15%','interests'],['+8%','acceptance']]},
+ {t:'Location matching',d:'Replaced straight-line distance with a city-distance model.',f:[['+30%','chat initiation']]},
+ {t:'Dynamic pricing',d:'User-attribute pricing model, A/B tested on 50K users per arm, plus plan and UX experiments.',f:[['+15%','ARPU'],['4% → 17%','visitor-to-paid']]},
+ {t:'Subscriptions',d:'Helped grow subscriptions from zero. Premium prediction scores members by likelihood to upgrade, for sales and marketing.',f:[['₹1 Cr','a month, in 1.2 years']]},
+ {t:'Call allocation',d:'Routes incoming calls by agent availability and talk hours.',f:[['70%','answered in time']]}
+]},
+{g:'Trust and safety',n:'Keeping profiles real',it:[
+ {t:'Fraud screen',d:'Multi-agent screen with RAG on pgvector and guardrails against prompt injection and PII leaks. Checks 1.5K users a day at 87% precision and 91% recall.',f:[['−97%','fraud'],['−80%','manual review']]},
+ {t:'Profile approval',d:'Automated approval of new profiles.',f:[['10 h','of ops work saved a day']]},
+ {t:'Photo verification',d:'Moved selfie and photo checks to an in-house model.',f:[['$0.0005','per image, from $1–2']]}
+]},
+{g:'AI products',n:'Voice and sales',it:[
+ {t:'Voice AI agent',d:'Sales and support caller on Pipecat with turn detection, LangGraph memory, hybrid search with a Bedrock reranker and live CRM tool calls. Now extending it to outbound calls that sell premium membership.',f:[['40%','of calls handled'],['700 ms','response time']]},
+ {t:'Sales call review',d:'Automatically reviews the sales team\'s calls.',f:[]}
+]},
+{g:'AI engineering agents',n:'How the team ships 10–12 releases a week',it:[
+ {t:'PRD to PR',d:'Turns a PRD into a tested pull request using database, Figma and Atlassian MCP servers.',f:[['90%','code ships unchanged'],['1–2 h','per feature, from 6–7'],['+65%','shipped a month']]},
+ {t:'Jira root cause',d:'Traces new tickets through code and production data and opens a fix PR.',f:[['85%','root cause found'],['80%','of PRs merged'],['1–2 h','to fix, from 2–3 days']]},
+ {t:'PR review',d:'Automated code review on pull requests.',f:[['95%','cleared unchanged']]},
+ {t:'AI in production',d:'MCP servers locked down against PII leaks, red-team evals in Langfuse and a Qwen3-8B model router.',f:[]}
+]},
+{g:'Architecture and infrastructure',n:'From monolith to services',it:[
+ {t:'Monolith to microservices',d:'PHP/CodeIgniter to Node.js and FastAPI services, with zero-downtime CI/CD on GitHub Actions.',f:[['16 → 4','CPU cores'],['−90%','CDN bill']]},
+ {t:'Database',d:'Restructured MySQL schemas and automated cold-data archiving to S3.',f:[['+20%','database performance']]},
+ {t:'Payments',d:'Card tokenisation and 3DS 2.0 on a Java payment service on AWS, with BIN-based currency selection.',f:[['+50%','card payment success']]},
+ {t:'Apps and real time',d:'Android, iOS and web apps; hybrid chat on Firebase Realtime Database; WebRTC calling in the internal ERP; notifications and OTP sign-in.',f:[]},
+ {t:'Integrations',d:'OpenAI, Claude, Gemini, Azure AI, Exotel, Zoho CRM and Truecaller.',f:[]}
+]}
+];
+document.getElementById('groups').innerHTML=G.map(x=>`<div class="grp"><div><h3>${x.g}</h3><p class="n">${x.n}</p></div><div class="items">${x.it.map(i=>`<div class="it"><h4>${i.t}</h4><p>${i.d}</p>${i.f.length?`<div class="out">${i.f.map(([v,l])=>`<div><span class="num">${v}</span><span>${l}</span></div>`).join('')}</div>`:''}</div>`).join('')}</div></div>`).join('');
+
+const SK=[
+['Leadership',['Team of 15','Technical direction','System design','Architecture reviews','Release planning','Cross-team delivery']],
+['Product and marketplace',['Recommendations','Geospatial matching','Dynamic pricing','Conversion','Payments','Fraud detection','Voice AI']],
+['Languages',['TypeScript','JavaScript','PHP','Python','Java','SQL']],
+['Backend',['Node.js','Express','FastAPI','Sequelize','Socket.IO','CodeIgniter','REST','WebRTC','Microservices']],
+['Mobile',['Flutter','React Native']],
+['Data and infrastructure',['MySQL','PostgreSQL + pgvector','Firebase RTDB','AWS EC2 · RDS · S3 · Lambda · Bedrock','GitHub Actions']],
+['AI',['OpenAI','Claude','Gemini','Azure AI','Qwen','LangGraph','RAG','MCP','Pipecat','Langfuse','TensorFlow']]
+];
+document.getElementById('sk').innerHTML=SK.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(v=>`<li>${v}</li>`).join('')}</ul></div>`).join('');
+
+const s=document.getElementById('map'),box=document.getElementById('mapbox');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=[
+ {t:'Apps',n:[{l:'Android'},{l:'iOS'},{l:'Web'}]},
+ {t:'API layer',n:[{l:'Node.js + FastAPI',sub:'30M+ calls a day',api:1}]},
+ {t:'Services',n:[{l:'Recommendations',d:0},{l:'Dynamic pricing',d:0},{l:'Payments',d:0},{l:'Hybrid chat',d:3},{l:'Fraud screen',d:2,ai:1},{l:'Voice AI agent',d:2,ai:1}]},
+ {t:'Data',n:[{l:'MySQL'},{l:'S3 archive'},{l:'pgvector'},{l:'Firebase RTDB'}]}
+];
+const AG=['PRD → PR agent','Jira root-cause agent','PR review agent'];
+const node=n=>`<g class="nd${n.ai?' ai':''}${n.api?' api':''}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/><text x="${n.x+n.w/2}" y="${n.y+n.h/2+(n.sub?-5:5)}" text-anchor="middle">${n.l}</text>${n.sub?`<text class="sub" x="${n.x+n.w/2}" y="${n.y+n.h/2+15}" text-anchor="middle">${n.sub}</text>`:''}</g>`;
+const pk=(d,i)=>still?'':`<circle class="pk" r="3.5"><animateMotion dur="${(2.2+(i*0.37)%1.4).toFixed(2)}s" begin="-${(i*0.61%2.2).toFixed(2)}s" repeatCount="indefinite" path="${d}"/></circle>`;
+const chip=(x,y,w,h,t)=>`<g class="chip"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}"/><text x="${x+w/2}" y="${y+h/2+5}" text-anchor="middle">${t}</text></g>`;
+const cw=t=>t.length*7.3+28;
+
+const wide=W=>{
+ box.style.height='';
+ const H=s.clientHeight,p=12,lane=84,nw=Math.min(178,(W-2*p-3*34)/4),gap=(W-2*p-4*nw)/3,top=34,bot=H-lane-18;
+ let o='',e='',k=0;
+ L.forEach((c,i)=>{const x=p+i*(nw+gap);o+=`<text class="ct" x="${x}" y="16">${c.t}</text>`;const step=(bot-top)/c.n.length;c.n.forEach((n,j)=>{n.w=nw;n.h=n.api?70:38;n.x=x;n.y=top+step*j+(step-n.h)/2})});
+ const C=(a,b,ai)=>{const x1=a.x+a.w,y1=a.y+a.h/2,x2=b.x,y2=b.y+b.h/2,m=(x1+x2)/2,d=`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;e+=`<path class="ed${ai?' ai':''}" d="${d}"/>`+pk(d,k++)};
+ const api=L[1].n[0];
+ L[0].n.forEach(n=>C(n,api));
+ L[2].n.forEach(n=>{C(api,n,n.ai);C(n,L[3].n[n.d],n.ai)});
+ const m=L[3].n[0],a3=L[3].n[1],rx=m.x+m.w;
+ e+=`<path class="ed" d="M${rx} ${m.y+m.h/2}C${rx+12} ${m.y+m.h/2} ${rx+12} ${a3.y+a3.h/2} ${rx} ${a3.y+a3.h/2}"/>`;
+ const ly=H-lane;
+ o+=`<rect class="lane" x="${p}" y="${ly}" width="${W-2*p}" height="${lane}" rx="12"/><text class="lt" x="${p+18}" y="${ly+26}">AI engineering agents, behind every release</text>`;
+ let cx=p+18;AG.forEach(t=>{const w=cw(t);o+=chip(cx,ly+40,w,30,t);cx+=w+12});
+ s.innerHTML=e+o+L.flatMap(c=>c.n).map(node).join('');
+};
+
+const narrow=W=>{
+ const p=4,g=8,nh=36,cols=[3,1,2,2];let y=0,o='',e='';
+ const segs=[];
+ L.forEach((c,i)=>{
+  if(i){segs.push(y);y+=28}
+  o+=`<text class="ct" x="${p}" y="${y+14}">${c.t}</text>`;y+=24;
+  const k=cols[i],w=(W-2*p-(k-1)*g)/k;
+  c.n.forEach((n,j)=>{n.w=w;n.h=n.api?58:nh;n.x=p+(j%k)*(w+g);n.y=y+Math.floor(j/k)*(nh+g)});
+  const rows=Math.ceil(c.n.length/k);y+=(c.n[0].api?58:rows*(nh+g)-g);
+ });
+ segs.push(y);y+=28;
+ const lane=24+AG.length*38+12;
+ o+=`<rect class="lane" x="${p}" y="${y}" width="${W-2*p}" height="${lane}" rx="12"/><text class="lt" x="${p+14}" y="${y+24}">AI engineering agents</text>`;
+ AG.forEach((t,i)=>{o+=chip(p+14,y+36+i*38,Math.min(cw(t),W-2*p-28),30,t)});
+ const H=y+lane;
+ segs.forEach((sy,i)=>{const x=W/2,d=`M${x} ${sy+4}L${x} ${sy+24}`;e+=`<path class="ed${i>1?' ai':''}" d="${d}"/>`+pk(d,i)});
+ box.style.height=H+'px';
+ s.innerHTML=e+o+L.flatMap(c=>c.n).map(node).join('');
+};
+
+const draw=()=>{const W=s.clientWidth;if(!W)return;W<640?narrow(W):wide(W)};
+let lastW=0;
+const ro=new ResizeObserver(()=>{const W=s.clientWidth;if(W!==lastW){lastW=W;draw()}});
+ro.observe(box);
+draw();
+}
+</script>
+</body>
+</html>
